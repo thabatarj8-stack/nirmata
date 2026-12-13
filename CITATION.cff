@@ -12,7 +12,7 @@ doi: 10.5281/zenodo.22132451
 repository-code: "https://github.com/thabatarj8-stack/nirmata"
 url: "https://github.com/thabatarj8-stack/nirmata"
 abstract: >-
-  Nirmata is an independent research program for evaluating AI agents from
+  Nirmata is a research program by Vivaintelligence AI for evaluating AI agents from
   execution trajectories, delegated-authority events, tool calls, state
   transitions, and external effects in addition to final outputs.
 keywords:

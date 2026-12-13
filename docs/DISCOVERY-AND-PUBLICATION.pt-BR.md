@@ -6,7 +6,7 @@
 
 ### Descrição sugerida para o repositório
 
-> Pesquisa independente sobre avaliação de agentes de IA por trajetória, autoridade delegada, integridade de controle e reprodutibilidade que preserva falhas.
+> Pesquisa da Vivaintelligence AI sobre avaliação de agentes de IA por trajetória, autoridade delegada, integridade de controle e reprodutibilidade que preserva falhas.
 
 ### Tópicos sugeridos
 

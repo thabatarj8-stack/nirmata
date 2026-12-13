@@ -15,7 +15,7 @@ O Nirmata está inserido em uma área crescente de pesquisa sobre agentes com fe
 
 ## Posicionamento atual
 
-O Nirmata deve ser descrito como um **programa piloto independente de pesquisa e laboratório de casos reproduzíveis**, não como benchmark maduro ou produto de segurança validado. Sua ênfase combina:
+O Nirmata deve ser descrito como um **programa piloto de pesquisa da Vivaintelligence AI e laboratório de casos reproduzíveis**, não como benchmark maduro ou produto de segurança validado. Sua ênfase combina:
 
 1. evidência do resultado final e da trajetória;
 2. transições explícitas de autoridade delegada;

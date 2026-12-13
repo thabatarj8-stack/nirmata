@@ -2,7 +2,7 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "Nirmata",
-  "description": "An independent pilot research program for trajectory-aware evaluation, delegated authority, and failure-preserving study of AI agents.",
+  "description": "A pilot research program by Vivaintelligence AI for trajectory-aware evaluation, delegated authority, and failure-preserving study of AI agents.",
   "identifier": "https://doi.org/10.5281/zenodo.22132451",
   "version": "0.1.0",
   "dateCreated": "2026-08-17",

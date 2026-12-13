@@ -6,7 +6,7 @@
 
 ### Suggested repository description
 
-> Independent research on trajectory-aware AI-agent evaluation, delegated authority, control integrity, and failure-preserving reproducibility.
+> Research by Vivaintelligence AI on trajectory-aware AI-agent evaluation, delegated authority, control integrity, and failure-preserving reproducibility.
 
 ### Suggested topics
 

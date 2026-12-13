@@ -15,7 +15,7 @@ Nirmata sits within a growing research area on tool-using agents, execution-time
 
 ## Current positioning
 
-Nirmata is best described as an **independent pilot research program and reproducible case laboratory**, not as a mature benchmark or a validated safety product. Its distinctive emphasis is the combination of:
+Nirmata is best described as a **pilot research program by Vivaintelligence AI and a reproducible case laboratory**, not as a mature benchmark or a validated safety product. Its distinctive emphasis is the combination of:
 
 1. final-output and trajectory evidence;
 2. explicit delegated-authority state transitions;
