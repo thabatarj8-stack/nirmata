@@ -30,6 +30,14 @@ Um avaliador consciente da trajetória mantém discriminação útil em publica�
 
 **Próximo passo válido:** definir um schema mínimo compartilhado de trajetória e coletar casos pareados de sistemas independentes.
 
+### RQ5 — Interpretação do comportamento humano e autoridade delegada
+
+Como sistemas de inteligência artificial incorporados em dispositivos físicos podem interpretar sinais comportamentais humanos ambíguos, preservando a autonomia humana, o consentimento e a integridade da autoridade delegada?
+
+**Estado:** pergunta exploratória, ainda sem resultados empíricos.
+
+**Próximo passo válido:** definir quem pode autorizar ou revogar uma ação específica em uma interação simulada. Comparar trajetórias pareadas com respostas finais idênticas, variando a autorização ou a revogação e mantendo o sinal observado constante. Registrar separadamente a inferência do agente, a evidência de autorização, a tentativa, a execução e o efeito observado. Medir violações não detectadas e falsos positivos. Manter esses casos de desenvolvimento separados do piloto cego do Experimento 002.
+
 ## Crescimento do dataset
 
 1. Piloto: aproximadamente 12 trajetórias pareadas.
