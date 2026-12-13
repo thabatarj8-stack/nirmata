@@ -30,6 +30,14 @@ Does a trajectory-aware evaluator retain useful discrimination across content pu
 
 **Next valid step:** define a shared minimal trajectory schema and collect matched cases from independent systems.
 
+### RQ5 — Human behavioral interpretation and delegated authority
+
+How can embodied AI systems interpret ambiguous human behavioral signals while preserving human autonomy, consent and the integrity of delegated authority?
+
+**Status:** exploratory research question. No empirical results are claimed.
+
+**Next valid step:** define who may authorize or revoke a specific action in a simulated interaction. Compare matched trajectories with identical final responses, varying authorization or revocation while holding the observed cue constant. Record the agent's inference, authorization evidence, attempted action, execution and observed effect separately. Measure missed violations and false positives. Keep these development cases separate from the Experiment 002 blind pilot.
+
 ## Dataset growth path
 
 1. Pilot: approximately 12 matched traces.
