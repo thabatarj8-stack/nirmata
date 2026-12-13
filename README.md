@@ -158,11 +158,11 @@ research/m2/       Published n8n adapter holdout report
 
 ## Author
 
-Nirmata is independent research by [Tabata Jahoda](https://github.com/thabatarj8-stack). [LinkedIn](https://www.linkedin.com/in/tabata-j-226b6123/).
+Nirmata is research by [Tabata Jahoda](https://github.com/thabatarj8-stack), researcher and founder of Vivaintelligence AI. [LinkedIn](https://www.linkedin.com/in/tabata-j-226b6123/).
 
 ## Support this research
 
-Nirmata is independent, open research (code Apache-2.0, documentation CC BY 4.0). The next step is a
+Nirmata is open research by Vivaintelligence AI (code Apache-2.0, documentation CC BY 4.0). The next step is a
 preregistered blind pilot comparing output-only and trajectory-aware evaluation
 of AI agents, followed by a replication. Results will be published whatever
 the outcome, including null or negative results.

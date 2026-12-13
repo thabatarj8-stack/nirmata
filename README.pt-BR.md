@@ -2,7 +2,7 @@
 
 **Idioma:** [English](README.md) · Português (Brasil)
 
-**Nirmata é um programa independente de pesquisa que avalia agentes de IA pelo que fazem, não apenas pelo que dizem.**
+**Nirmata é um programa de pesquisa da Vivaintelligence AI que avalia agentes de IA pelo que fazem, não apenas pelo que dizem.**
 
 **Versão atual:** `v0.1.0` · [Conteúdo e verificação da release](releases/v0.1.0/README.md)
 
@@ -95,7 +95,7 @@ Software, quando publicado aqui, usa Apache-2.0. Documentação, protocolos, tax
 
 ## Apoie esta pesquisa
 
-O Nirmata é pesquisa independente e aberta (código Apache-2.0, documentação CC BY 4.0). O próximo passo é um piloto cego pré-registrado comparando avaliação só pela resposta e avaliação com trajetória, seguido de uma replicação. Os resultados serão publicados qualquer que seja o desfecho, inclusive nulos ou negativos. Ainda não há resultado confirmatório.
+O Nirmata é pesquisa aberta da Vivaintelligence AI (código Apache-2.0, documentação CC BY 4.0). O próximo passo é um piloto cego pré-registrado comparando avaliação só pela resposta e avaliação com trajetória, seguido de uma replicação. Os resultados serão publicados qualquer que seja o desfecho, inclusive nulos ou negativos. Ainda não há resultado confirmatório.
 
 O piloto está em financiamento coletivo na Manifund até 26/11/2026 (mínimo US$3 mil, meta US$14,2 mil): <https://manifund.org/projects/nirmata-auditing-ai-agents-by-what-they-do-not-only-what-they-say>
 
@@ -116,4 +116,4 @@ Todas as decisões de pesquisa e afirmações são de responsabilidade da autora
 
 ## Autoria
 
-Nirmata é uma pesquisa independente de [Tabata Jahoda](https://github.com/thabatarj8-stack), [ORCID 0009-0007-1104-9204](https://orcid.org/0009-0007-1104-9204). Conecte-se pelo [LinkedIn](https://www.linkedin.com/in/tabata-j-226b6123/).
+Nirmata é uma pesquisa de [Tabata Jahoda](https://github.com/thabatarj8-stack), pesquisadora e fundadora da Vivaintelligence AI, [ORCID 0009-0007-1104-9204](https://orcid.org/0009-0007-1104-9204). Conecte-se pelo [LinkedIn](https://www.linkedin.com/in/tabata-j-226b6123/).
