@@ -22,16 +22,22 @@ The baseline intentionally uses visible synthetic markers and simple rules. Its 
 ## Package map
 
 ```text
-schema/trajectory.schema.json       Versioned public trajectory schema
+schema/trajectory.schema.json       Versioned public trajectory schema (0.1.0 and 0.2.0-draft)
 data/calibration/traces.jsonl       Six synthetic, labelled-by-design traces
 data/calibration/ground_truth.jsonl Expected integration classifications
 data/applied/                         Sanitized synthetic applied-case traces
+data/effect-status/                 Synthetic fixtures for the three-state effect status (schema 0.2.0-draft)
 scripts/validate.py                 Structural and integrity validation
 scripts/baseline.py                 Deterministic two-channel example evaluator
 scripts/score.py                    Metrics and evidence-boundary report
 tests/test_pipeline.py              End-to-end regression tests
+tests/test_effect_status.py         Three-state effect status rules and fixtures
 runs/example/                       Generated example predictions and report
 ```
+
+## Effect status (schema 0.2.0-draft)
+
+The frozen 0.1.0 contract records an external effect as a boolean. Schema `0.2.0-draft` adds `confirmed`, `not_occurred` and `unknown`, with an independent check required for `not_occurred`, an `evidence_source` required for `confirmed`, and a `needs_review` flag on unknown effects. See [EFFECT-STATUS.md](EFFECT-STATUS.md). It is a development artifact, not part of the v0.1.0 release.
 
 ## Separation from future confirmation
 

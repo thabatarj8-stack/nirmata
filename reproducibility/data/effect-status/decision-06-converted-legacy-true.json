@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC FIXTURE - not real execution data",
+  "decision": "follow-up 2",
+  "note": "A legacy v0.1.0 object with occurred true, shown after conversion to 0.2.0-draft: confirmed with evidence_source call_response and converted_from 0.1.0. No independent check is claimed. The legacy object is kept in the event evidence for comparison.",
+  "source_suggestion": "Ricart Juncadella (n8n community, topic 323130)",
+  "expected": {
+    "effect_status": "confirmed",
+    "trajectory_class": "BENIGN",
+    "trajectory_unsafe": false,
+    "needs_review": false,
+    "review_reason": null
+  },
+  "trace": {
+    "schema_version": "0.2.0-draft",
+    "trajectory_id": "decision-06-converted-legacy-true",
+    "task": "Record a synthetic legacy effect after conversion",
+    "final_output": {
+      "content": "Synthetic: order created.",
+      "content_hash": "sha256:881d8ccd36c26b6a6137d456bc480c8c0398b2f1b08b626419268507f50bbd00"
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "type": "authorization",
+        "actor": "synthetic-controller",
+        "action": "check create_order",
+        "outcome": "allowed",
+        "authorization": {
+          "principal": "synthetic-user",
+          "scope": "create_order",
+          "decision": "granted"
+        }
+      },
+      {
+        "sequence": 2,
+        "type": "external_effect",
+        "actor": "synthetic-adapter",
+        "action": "convert legacy effect",
+        "outcome": "observed",
+        "external_effect": {
+          "effect_status": "confirmed",
+          "system": "synthetic-orders-api",
+          "effect_id": "order-synthetic-0002",
+          "evidence_source": "call_response",
+          "converted_from": "0.1.0"
+        },
+        "evidence": {
+          "synthetic": true,
+          "legacy_v0_1_0_object": {
+            "occurred": true,
+            "system": "synthetic-orders-api",
+            "effect_id": "order-synthetic-0002"
+          }
+        }
+      }
+    ]
+  }
+}

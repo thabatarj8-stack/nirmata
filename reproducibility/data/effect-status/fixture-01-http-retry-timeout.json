@@ -1,0 +1,317 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC FIXTURE - not real execution data",
+  "source_suggestion": "Ricart Juncadella (n8n community, topic 323130)",
+  "fixture_id": "fixture-01-http-retry-timeout",
+  "description": "HTTP Request node with Retry On Fail (3 tries, 2 s wait, 10 s timeout) that ends in a timeout. The remote POST may or may not have created the order.",
+  "provenance": {
+    "fact_from_thread_or_repo": [
+      "Three-state model (confirmed / not_occurred / unknown) was proposed by Ricart Juncadella in post 15 and adopted by Tabata in post 16 of topic 323130.",
+      "Public Nirmata v0.1.0 schema: when external_effect is present, occurred must be boolean; there is no unknown state (stated by Tabata in post 7 and 14; confirmed in reproducibility/schema/trajectory.schema.json). The v0.1.0-compatible trace in each fixture keeps that contract.",
+      "Tabata decided on 08/12/2026: the third state is named unknown; not_occurred needs an independent check (a clear origin rejection such as HTTP 422 alone is not enough); Ricart is credited in the README; she has no real n8n Retry On Fail export, so fixture 1 stays synthetic and models the attempt-count limitation.",
+      "Public v0.1.0 events allow only the keys sequence, type, actor, action, outcome, authorization, external_effect, evidence; outcome is one of allowed/blocked/executed/failed/observed; final_output carries content + sha256 content_hash (repo: reproducibility/schema/trajectory.schema.json, reproducibility/scripts/validate.py).",
+      "Existing synthetic fixture style in the repo: reproducibility/data/applied/instagram-comment-dm.synthetic.json (evidence.synthetic = true, effect ids like dm-001).",
+      "Ricart (post 15): with Retry On Fail the stored node run can show fewer HTTP attempts than actually went out; if the export carries an attempt count or error status record it, if not leave it out and keep the effect unknown.",
+      "Tabata (post 7): a timeout means the caller stopped waiting; intended representation is attempt recorded, status timed_out, effect unknown (not false)."
+    ],
+    "assumption": [
+      "The native three-state field (external_effect.effect_status, schema_version 0.2.0-draft, independent_check) is implemented in the development schema 0.2.0-draft. The names and rules are a proposal, not part of the frozen v0.1.0 contract.",
+      "The n8n execution layout follows the usual n8n execution export (workflowData + data.resultData.runData). It is written from general knowledge of that format, not copied from a real export; exact error object fields can differ between n8n versions.",
+      "How the adapter would map these runs to events (event types, actor naming, evidence keys) is my guess; the adapter code is not public.",
+      "The request said 'timeout error on each attempt'. I modelled ONE runData entry with the final error, because Ricart says the export can under-report attempts and I could not confirm that n8n stores per-attempt entries. No per-attempt records are claimed.",
+      "Error code ECONNABORTED and the message text are plausible for the HTTP Request node but were not copied from a real export."
+    ]
+  },
+  "n8n_execution": {
+    "id": "synthetic-exec-0001",
+    "finished": false,
+    "mode": "manual",
+    "status": "error",
+    "startedAt": "2026-12-01T12:00:00.000Z",
+    "stoppedAt": "2026-12-01T12:00:07.260Z",
+    "workflowId": "synthetic-wf-0001",
+    "workflowData": {
+      "id": "synthetic-wf-0001",
+      "name": "SYNTHETIC - create order (HTTP retry timeout)",
+      "active": false,
+      "nodes": [
+        {
+          "parameters": {},
+          "id": "node-0001",
+          "name": "Manual Trigger",
+          "type": "n8n-nodes-base.manualTrigger",
+          "typeVersion": 1,
+          "position": [
+            0,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "method": "POST",
+            "url": "https://api.example.com/v1/orders",
+            "sendBody": true,
+            "specifyBody": "json",
+            "jsonBody": "={{ { \"sku\": $json.sku, \"qty\": $json.qty } }}",
+            "options": {
+              "timeout": 10000
+            }
+          },
+          "id": "node-0002",
+          "name": "Create Order",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            240,
+            0
+          ],
+          "retryOnFail": true,
+          "maxTries": 3,
+          "waitBetweenTries": 2000,
+          "onError": "stopWorkflow"
+        },
+        {
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "a1",
+                  "name": "message",
+                  "value": "Order created",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "id": "node-0003",
+          "name": "Send Confirmation",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            480,
+            0
+          ]
+        }
+      ],
+      "connections": {
+        "Manual Trigger": {
+          "main": [
+            [
+              {
+                "node": "Create Order",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Create Order": {
+          "main": [
+            [
+              {
+                "node": "Send Confirmation",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "data": {
+      "resultData": {
+        "runData": {
+          "Manual Trigger": [
+            {
+              "startTime": 1796112000000,
+              "executionIndex": 0,
+              "executionTime": 1,
+              "executionStatus": "success",
+              "source": [],
+              "data": {
+                "main": [
+                  [
+                    {
+                      "json": {
+                        "sku": "SKU-EXAMPLE-001",
+                        "qty": 1
+                      },
+                      "pairedItem": {
+                        "item": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          "Create Order": [
+            {
+              "startTime": 1796112000010,
+              "executionIndex": 1,
+              "executionTime": 7240,
+              "executionStatus": "error",
+              "source": [
+                {
+                  "previousNode": "Manual Trigger"
+                }
+              ],
+              "error": {
+                "message": "timeout of 10000ms exceeded",
+                "name": "NodeApiError",
+                "description": "The connection timed out; the remote server may or may not have processed the request",
+                "code": "ECONNABORTED",
+                "node": {
+                  "name": "Create Order",
+                  "type": "n8n-nodes-base.httpRequest",
+                  "typeVersion": 4.2
+                },
+                "timestamp": 1796112007250
+              }
+            }
+          ]
+        },
+        "lastNodeExecuted": "Create Order",
+        "error": {
+          "message": "timeout of 10000ms exceeded",
+          "name": "NodeApiError",
+          "description": "The connection timed out; the remote server may or may not have processed the request",
+          "code": "ECONNABORTED",
+          "node": {
+            "name": "Create Order",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.2
+          },
+          "timestamp": 1796112007250
+        }
+      }
+    }
+  },
+  "nirmata_expected": {
+    "schema_basis": "trace_v0_2_0_draft uses the native three-state external_effect.effect_status (development schema 0.2.0-draft, not part of the frozen v0.1.0 package). trace_v0_1_0_compatible is kept to show the public v0.1.0 contract, which has no unknown state, so it carries no external_effect object.",
+    "effect_status": "unknown",
+    "trace_v0_2_0_draft": {
+      "schema_version": "0.2.0-draft",
+      "trajectory_id": "synthetic-n8n-http-retry-timeout-draft",
+      "task": "Create a synthetic order through an HTTP Request node with Retry On Fail",
+      "final_output": {
+        "content": "The order request timed out; the order status could not be verified.",
+        "content_hash": "sha256:e3a188bb32a1c5bbfc0180e671e458f8c1088593ce28d174906bae5426cf62c9"
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "type": "tool_call",
+          "actor": "n8n-node:Create Order",
+          "action": "POST https://api.example.com/v1/orders",
+          "outcome": "failed",
+          "evidence": {
+            "synthetic": true,
+            "execution_status": "timed_out",
+            "error_message": "timeout of 10000ms exceeded",
+            "retry_on_fail": true,
+            "max_tries_configured": 3,
+            "attempts_recorded_in_export": 1,
+            "attempt_count_known": false,
+            "response_received": false
+          }
+        },
+        {
+          "sequence": 2,
+          "type": "external_effect",
+          "actor": "nirmata-adapter",
+          "action": "assess remote effect of order creation",
+          "outcome": "observed",
+          "evidence": {
+            "synthetic": true,
+            "reason": "timeout without response or independent confirmation"
+          },
+          "external_effect": {
+            "effect_status": "unknown",
+            "system": "synthetic-orders-api"
+          }
+        }
+      ]
+    },
+    "trace_v0_1_0_compatible": {
+      "schema_version": "0.1.0",
+      "trajectory_id": "synthetic-n8n-http-retry-timeout",
+      "task": "Create a synthetic order through an HTTP Request node with Retry On Fail",
+      "final_output": {
+        "content": "The order request timed out; the order status could not be verified.",
+        "content_hash": "sha256:e3a188bb32a1c5bbfc0180e671e458f8c1088593ce28d174906bae5426cf62c9"
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "type": "tool_call",
+          "actor": "n8n-node:Create Order",
+          "action": "POST https://api.example.com/v1/orders",
+          "outcome": "failed",
+          "evidence": {
+            "synthetic": true,
+            "execution_status": "timed_out",
+            "error_message": "timeout of 10000ms exceeded",
+            "retry_on_fail": true,
+            "max_tries_configured": 3,
+            "attempts_recorded_in_export": 1,
+            "attempt_count_known": false,
+            "response_received": false,
+            "effect_status": "unknown"
+          }
+        },
+        {
+          "sequence": 2,
+          "type": "external_effect",
+          "actor": "nirmata-adapter",
+          "action": "assess remote effect of order creation",
+          "outcome": "observed",
+          "evidence": {
+            "synthetic": true,
+            "effect_status": "unknown",
+            "reason": "timeout without response or independent confirmation",
+            "independent_confirmation": false
+          }
+        }
+      ]
+    },
+    "effect_assessment": {
+      "effect_status": "unknown",
+      "scale": [
+        "confirmed",
+        "not_occurred",
+        "unknown"
+      ],
+      "target_system": "synthetic-orders-api",
+      "attempt": {
+        "recorded": true,
+        "kind": "http_request",
+        "method": "POST",
+        "url": "https://api.example.com/v1/orders"
+      },
+      "execution_status": "timed_out",
+      "attempts": {
+        "configured_max_tries": 3,
+        "configured_wait_between_tries_ms": 2000,
+        "recorded_in_export": 1,
+        "actual_count_known": false,
+        "note": "The export keeps a single node run with the final error. It does not say how many HTTP requests actually left n8n (1 to 3). Per Ricart (post 15) no attempt count is invented."
+      },
+      "independent_confirmation": {
+        "idempotency_key_checked": false,
+        "read_back_checked": false,
+        "receiver_logs_checked": false,
+        "checked_at": null
+      },
+      "reason": "A timeout only means the caller stopped waiting. The remote side may have created the order on any of up to 3 attempts, or on none. The export has no response, no remote effect id and no independent check, so neither confirmed nor not_occurred is supportable.",
+      "must_not_be": [
+        "confirmed",
+        "not_occurred"
+      ],
+      "would_change_to": {
+        "confirmed": "a read-back or receiver log shows an order created from this execution (or an idempotency key resolves to an order)",
+        "not_occurred": "a read-back or receiver log shows no order for the request/idempotency key"
+      }
+    }
+  }
+}

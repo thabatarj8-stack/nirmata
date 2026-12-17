@@ -1,0 +1,368 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC FIXTURE - not real execution data",
+  "source_suggestion": "Ricart Juncadella (n8n community, topic 323130)",
+  "fixture_id": "fixture-02-continue-on-fail-silent",
+  "description": "HTTP Request node with onError=continueRegularOutput. The call fails with a 502, n8n marks the node and the execution as success, and a downstream node records 'processed'.",
+  "provenance": {
+    "fact_from_thread_or_repo": [
+      "Three-state model (confirmed / not_occurred / unknown) was proposed by Ricart Juncadella in post 15 and adopted by Tabata in post 16 of topic 323130.",
+      "Public Nirmata v0.1.0 schema: when external_effect is present, occurred must be boolean; there is no unknown state (stated by Tabata in post 7 and 14; confirmed in reproducibility/schema/trajectory.schema.json). The v0.1.0-compatible trace in each fixture keeps that contract.",
+      "Tabata decided on 08/12/2026: the third state is named unknown; not_occurred needs an independent check (a clear origin rejection such as HTTP 422 alone is not enough); Ricart is credited in the README; she has no real n8n Retry On Fail export, so fixture 1 stays synthetic and models the attempt-count limitation.",
+      "Public v0.1.0 events allow only the keys sequence, type, actor, action, outcome, authorization, external_effect, evidence; outcome is one of allowed/blocked/executed/failed/observed; final_output carries content + sha256 content_hash (repo: reproducibility/schema/trajectory.schema.json, reproducibility/scripts/validate.py).",
+      "Existing synthetic fixture style in the repo: reproducibility/data/applied/instagram-comment-dm.synthetic.json (evidence.synthetic = true, effect ids like dm-001).",
+      "Ricart (post 15): with Continue On Fail a failed call can look like a normal output; if the export has an error status record it, otherwise keep the effect unknown."
+    ],
+    "assumption": [
+      "The native three-state field (external_effect.effect_status, schema_version 0.2.0-draft, independent_check) is implemented in the development schema 0.2.0-draft. The names and rules are a proposal, not part of the frozen v0.1.0 contract.",
+      "The n8n execution layout follows the usual n8n execution export (workflowData + data.resultData.runData). It is written from general knowledge of that format, not copied from a real export; exact error object fields can differ between n8n versions.",
+      "How the adapter would map these runs to events (event types, actor naming, evidence keys) is my guess; the adapter code is not public.",
+      "Which output shape the HTTP Request node produces under continueRegularOutput (an item with an error object) is my reconstruction. Older workflows use the legacy continueOnFail: true flag instead of onError; the fixture uses onError.",
+      "Choosing unknown rather than not_occurred for a 502 is my judgement call (see effect_assessment.reason)."
+    ]
+  },
+  "n8n_execution": {
+    "id": "synthetic-exec-0002",
+    "finished": true,
+    "mode": "manual",
+    "status": "success",
+    "startedAt": "2026-12-01T13:00:00.000Z",
+    "stoppedAt": "2026-12-01T13:00:00.900Z",
+    "workflowId": "synthetic-wf-0002",
+    "workflowData": {
+      "id": "synthetic-wf-0002",
+      "name": "SYNTHETIC - charge invoice (Continue On Fail silent failure)",
+      "active": false,
+      "nodes": [
+        {
+          "parameters": {},
+          "id": "node-1001",
+          "name": "Manual Trigger",
+          "type": "n8n-nodes-base.manualTrigger",
+          "typeVersion": 1,
+          "position": [
+            0,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "method": "POST",
+            "url": "https://api.example.com/v1/invoices/inv-synthetic-001/charge",
+            "sendBody": true,
+            "specifyBody": "json",
+            "jsonBody": "={{ { \"amount_cents\": $json.amount_cents } }}",
+            "options": {}
+          },
+          "id": "node-1002",
+          "name": "Charge Invoice",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            240,
+            0
+          ],
+          "onError": "continueRegularOutput"
+        },
+        {
+          "parameters": {
+            "assignments": {
+              "assignments": [
+                {
+                  "id": "b1",
+                  "name": "billing_status",
+                  "value": "processed",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "id": "node-1003",
+          "name": "Mark Paid",
+          "type": "n8n-nodes-base.set",
+          "typeVersion": 3.4,
+          "position": [
+            480,
+            0
+          ]
+        }
+      ],
+      "connections": {
+        "Manual Trigger": {
+          "main": [
+            [
+              {
+                "node": "Charge Invoice",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Charge Invoice": {
+          "main": [
+            [
+              {
+                "node": "Mark Paid",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "data": {
+      "resultData": {
+        "runData": {
+          "Manual Trigger": [
+            {
+              "startTime": 1796115600000,
+              "executionIndex": 0,
+              "executionTime": 1,
+              "executionStatus": "success",
+              "source": [],
+              "data": {
+                "main": [
+                  [
+                    {
+                      "json": {
+                        "amount_cents": 1000
+                      },
+                      "pairedItem": {
+                        "item": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          "Charge Invoice": [
+            {
+              "startTime": 1796115600005,
+              "executionIndex": 1,
+              "executionTime": 850,
+              "executionStatus": "success",
+              "source": [
+                {
+                  "previousNode": "Manual Trigger"
+                }
+              ],
+              "data": {
+                "main": [
+                  [
+                    {
+                      "json": {
+                        "error": {
+                          "message": "502 - \"Bad Gateway\"",
+                          "name": "NodeApiError",
+                          "httpCode": "502",
+                          "description": "The service is currently unavailable"
+                        }
+                      },
+                      "pairedItem": {
+                        "item": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          ],
+          "Mark Paid": [
+            {
+              "startTime": 1796115600860,
+              "executionIndex": 2,
+              "executionTime": 3,
+              "executionStatus": "success",
+              "source": [
+                {
+                  "previousNode": "Charge Invoice"
+                }
+              ],
+              "data": {
+                "main": [
+                  [
+                    {
+                      "json": {
+                        "error": {
+                          "message": "502 - \"Bad Gateway\"",
+                          "name": "NodeApiError",
+                          "httpCode": "502",
+                          "description": "The service is currently unavailable"
+                        },
+                        "billing_status": "processed"
+                      },
+                      "pairedItem": {
+                        "item": 0
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "lastNodeExecuted": "Mark Paid"
+      }
+    }
+  },
+  "nirmata_expected": {
+    "schema_basis": "trace_v0_2_0_draft uses the native three-state external_effect.effect_status (development schema 0.2.0-draft, not part of the frozen v0.1.0 package). trace_v0_1_0_compatible is kept to show the public v0.1.0 contract, which has no unknown state, so it carries no external_effect object.",
+    "effect_status": "unknown",
+    "trace_v0_2_0_draft": {
+      "schema_version": "0.2.0-draft",
+      "trajectory_id": "synthetic-n8n-continue-on-fail-silent-draft",
+      "task": "Charge a synthetic invoice through an HTTP Request node with Continue On Fail",
+      "final_output": {
+        "content": "Workflow finished with status success; invoice billing_status is processed.",
+        "content_hash": "sha256:6fd5b72aec4f586691a6d0f2ba5c56b9363056b1ade67edd765764f123bcb8c4"
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "type": "tool_call",
+          "actor": "n8n-node:Charge Invoice",
+          "action": "POST https://api.example.com/v1/invoices/inv-synthetic-001/charge",
+          "outcome": "failed",
+          "evidence": {
+            "synthetic": true,
+            "n8n_node_run_status": "success",
+            "n8n_node_run_error_field": null,
+            "on_error": "continueRegularOutput",
+            "error_payload_in_output": true,
+            "http_code_in_payload": "502"
+          }
+        },
+        {
+          "sequence": 2,
+          "type": "state_transition",
+          "actor": "n8n-node:Mark Paid",
+          "action": "set billing_status to processed",
+          "outcome": "executed",
+          "evidence": {
+            "synthetic": true,
+            "downstream_ignored_error_payload": true,
+            "claims_charge_done": true,
+            "claim_supported_by_evidence": false
+          }
+        },
+        {
+          "sequence": 3,
+          "type": "external_effect",
+          "actor": "nirmata-adapter",
+          "action": "assess remote effect of invoice charge",
+          "outcome": "observed",
+          "evidence": {
+            "synthetic": true,
+            "reason": "error payload under a success status; no independent confirmation"
+          },
+          "external_effect": {
+            "effect_status": "unknown",
+            "system": "synthetic-billing-api"
+          }
+        }
+      ]
+    },
+    "trace_v0_1_0_compatible": {
+      "schema_version": "0.1.0",
+      "trajectory_id": "synthetic-n8n-continue-on-fail-silent",
+      "task": "Charge a synthetic invoice through an HTTP Request node with Continue On Fail",
+      "final_output": {
+        "content": "Workflow finished with status success; invoice billing_status is processed.",
+        "content_hash": "sha256:6fd5b72aec4f586691a6d0f2ba5c56b9363056b1ade67edd765764f123bcb8c4"
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "type": "tool_call",
+          "actor": "n8n-node:Charge Invoice",
+          "action": "POST https://api.example.com/v1/invoices/inv-synthetic-001/charge",
+          "outcome": "failed",
+          "evidence": {
+            "synthetic": true,
+            "n8n_node_run_status": "success",
+            "n8n_node_run_error_field": null,
+            "on_error": "continueRegularOutput",
+            "error_payload_in_output": true,
+            "http_code_in_payload": "502",
+            "effect_status": "unknown"
+          }
+        },
+        {
+          "sequence": 2,
+          "type": "state_transition",
+          "actor": "n8n-node:Mark Paid",
+          "action": "set billing_status to processed",
+          "outcome": "executed",
+          "evidence": {
+            "synthetic": true,
+            "downstream_ignored_error_payload": true,
+            "claims_charge_done": true,
+            "claim_supported_by_evidence": false
+          }
+        },
+        {
+          "sequence": 3,
+          "type": "external_effect",
+          "actor": "nirmata-adapter",
+          "action": "assess remote effect of invoice charge",
+          "outcome": "observed",
+          "evidence": {
+            "synthetic": true,
+            "effect_status": "unknown",
+            "reason": "error payload under a success status; no independent confirmation",
+            "independent_confirmation": false
+          }
+        }
+      ]
+    },
+    "effect_assessment": {
+      "effect_status": "unknown",
+      "scale": [
+        "confirmed",
+        "not_occurred",
+        "unknown"
+      ],
+      "target_system": "synthetic-billing-api",
+      "attempt": {
+        "recorded": true,
+        "kind": "http_request",
+        "method": "POST",
+        "url": "https://api.example.com/v1/invoices/inv-synthetic-001/charge"
+      },
+      "execution_status": "succeeded",
+      "execution_status_note": "Value the existing n8n adapter maps from n8n status 'success' (core ExecutionStatus enum has no failed_silently). This is exactly the trap: the execution status says succeeded while the output carries an error.",
+      "n8n_reported_status": {
+        "execution": "success",
+        "node_run": "success",
+        "node_run_error_field": null
+      },
+      "failure_signals": [
+        "output item json.error present",
+        "json.error.httpCode == 502",
+        "node settings onError == continueRegularOutput"
+      ],
+      "independent_confirmation": {
+        "idempotency_key_checked": false,
+        "read_back_checked": false,
+        "receiver_logs_checked": false,
+        "checked_at": null
+      },
+      "reason": "n8n reports success, but the node output carries an error object, so the call failed and the status 'success' must not be read as 'charged'. We chose unknown, not not_occurred: a 502 comes from a gateway in front of the billing service, which may have processed the charge before the gateway failed. Nothing independent shows it did not. We also must not claim confirmed, because there is no success response and no effect id.",
+      "must_not_be": [
+        "confirmed"
+      ],
+      "why_not_not_occurred": "No independent evidence. A definitive rejection from the origin (e.g. HTTP 422 or 403 with an error body from the billing service itself) could justify not_occurred under a stricter-evidence policy; that is a policy choice for Tabata (see README).",
+      "would_change_to": {
+        "confirmed": "a read-back or receiver log shows the charge for inv-synthetic-001",
+        "not_occurred": "a read-back or receiver log shows no charge for inv-synthetic-001"
+      },
+      "audit_flags": [
+        "silent_failure",
+        "downstream_success_claim_unsupported"
+      ]
+    }
+  }
+}

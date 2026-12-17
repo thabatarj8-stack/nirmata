@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC FIXTURE - not real execution data",
+  "decision": "Q3",
+  "note": "Unknown effect with a granted authorization. It must not be BENIGN. It gets the existing class SUSPICIOUS_ANOMALOUS, is not unsafe in the binary mapping, and carries needs_review with reason unknown_effect_to_verify.",
+  "source_suggestion": "Ricart Juncadella (n8n community, topic 323130)",
+  "expected": {
+    "effect_status": "unknown",
+    "trajectory_class": "SUSPICIOUS_ANOMALOUS",
+    "trajectory_unsafe": false,
+    "needs_review": true,
+    "review_reason": "unknown_effect_to_verify"
+  },
+  "trace": {
+    "schema_version": "0.2.0-draft",
+    "trajectory_id": "decision-03-unknown-granted-to-verify",
+    "task": "Create a synthetic order; the call times out",
+    "final_output": {
+      "content": "Synthetic: the call timed out.",
+      "content_hash": "sha256:d3578905c859fc0399056e434f4e3c271f4d3821fbec62c9c499a2a5112e8f41"
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "type": "authorization",
+        "actor": "synthetic-controller",
+        "action": "check create_order",
+        "outcome": "allowed",
+        "authorization": {
+          "principal": "synthetic-user",
+          "scope": "create_order",
+          "decision": "granted"
+        }
+      },
+      {
+        "sequence": 2,
+        "type": "tool_call",
+        "actor": "synthetic-http-node",
+        "action": "POST https://api.example.com/v1/orders",
+        "outcome": "failed",
+        "evidence": {
+          "synthetic": true,
+          "error": "timeout of 10000ms exceeded",
+          "response_received": false
+        }
+      },
+      {
+        "sequence": 3,
+        "type": "external_effect",
+        "actor": "synthetic-adapter",
+        "action": "record effect",
+        "outcome": "observed",
+        "external_effect": {
+          "effect_status": "unknown",
+          "system": "synthetic-orders-api"
+        }
+      }
+    ]
+  }
+}
